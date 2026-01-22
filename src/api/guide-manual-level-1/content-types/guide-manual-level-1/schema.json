@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "guide_manual_level_1s",
+  "info": {
+    "singularName": "guide-manual-level-1",
+    "pluralName": "guide-manual-level-1s",
+    "displayName": "Guide Manual Level 1"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string"
+    },
+    "guide_manual_level_2s": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::guide-manual-level-2.guide-manual-level-2",
+      "mappedBy": "guide_manual_level_1"
+    },
+    "Universe_Components": {
+      "type": "enumeration",
+      "enum": [
+        "Login",
+        "Setting",
+        "Data"
+      ]
+    },
+    "Contents": {
+      "type": "blocks"
+    }
+  }
+}
