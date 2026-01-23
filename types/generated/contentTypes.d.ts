@@ -607,7 +607,14 @@ export interface ApiGuideManualLevel1GuideManualLevel1
     draftAndPublish: true;
   };
   attributes: {
-    Contents: Schema.Attribute.Blocks;
+    attachment: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios',
+      true
+    >;
+    category: Schema.Attribute.Enumeration<
+      ['General', 'Login', 'Setting', 'Data', 'Tag']
+    >;
+    contents: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -622,10 +629,7 @@ export interface ApiGuideManualLevel1GuideManualLevel1
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Title: Schema.Attribute.String;
-    Universe_Components: Schema.Attribute.Enumeration<
-      ['Login', 'Setting', 'Data']
-    >;
+    title: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -644,11 +648,11 @@ export interface ApiGuideManualLevel2GuideManualLevel2
     draftAndPublish: true;
   };
   attributes: {
-    Attachment: Schema.Attribute.Media<
+    attachment: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios',
       true
     >;
-    Contents: Schema.Attribute.Blocks;
+    contents: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -663,8 +667,8 @@ export interface ApiGuideManualLevel2GuideManualLevel2
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Title: Schema.Attribute.String;
-    Universe_Components: Schema.Attribute.Enumeration<
+    title: Schema.Attribute.String;
+    universe_components: Schema.Attribute.Enumeration<
       [
         'Admin',
         'Caravan',
@@ -673,8 +677,66 @@ export interface ApiGuideManualLevel2GuideManualLevel2
         'True North',
         'Mother AI ',
         'Goldilocks',
+        'Sequence AI',
+        'FortyTwo',
       ]
     >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiServiceNameServiceName extends Struct.SingleTypeSchema {
+  collectionName: 'service_names';
+  info: {
+    displayName: 'Service Name';
+    pluralName: 'service-names';
+    singularName: 'service-name';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::service-name.service-name'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    service_name: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiUniverseBiUniverseBi extends Struct.SingleTypeSchema {
+  collectionName: 'universe_bis';
+  info: {
+    displayName: 'Universe BI';
+    pluralName: 'universe-bis';
+    singularName: 'universe-bi';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    image: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::universe-bi.universe-bi'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1198,6 +1260,8 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::guide-manual-level-1.guide-manual-level-1': ApiGuideManualLevel1GuideManualLevel1;
       'api::guide-manual-level-2.guide-manual-level-2': ApiGuideManualLevel2GuideManualLevel2;
+      'api::service-name.service-name': ApiServiceNameServiceName;
+      'api::universe-bi.universe-bi': ApiUniverseBiUniverseBi;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

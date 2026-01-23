@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "universe_bis",
+  "info": {
+    "singularName": "universe-bi",
+    "pluralName": "universe-bis",
+    "displayName": "Universe BI"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}

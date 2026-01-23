@@ -17,10 +17,10 @@
       "target": "api::guide-manual-level-1.guide-manual-level-1",
       "inversedBy": "guide_manual_level_2s"
     },
-    "Title": {
+    "title": {
       "type": "string"
     },
-    "Universe_Components": {
+    "universe_components": {
       "type": "enumeration",
       "enum": [
         "Admin",
@@ -29,13 +29,15 @@
         "Echo",
         "True North",
         "Mother AI ",
-        "Goldilocks"
+        "Goldilocks",
+        "Sequence AI",
+        "FortyTwo"
       ]
     },
-    "Contents": {
+    "contents": {
       "type": "blocks"
     },
-    "Attachment": {
+    "attachment": {
       "type": "media",
       "multiple": true,
       "allowedTypes": [

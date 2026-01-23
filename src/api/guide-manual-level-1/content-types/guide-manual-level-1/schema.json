@@ -11,25 +11,37 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "Title": {
-      "type": "string"
-    },
     "guide_manual_level_2s": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::guide-manual-level-2.guide-manual-level-2",
       "mappedBy": "guide_manual_level_1"
     },
-    "Universe_Components": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
       "type": "enumeration",
       "enum": [
+        "General",
         "Login",
         "Setting",
-        "Data"
+        "Data",
+        "Tag"
       ]
     },
-    "Contents": {
+    "contents": {
       "type": "blocks"
+    },
+    "attachment": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     }
   }
 }

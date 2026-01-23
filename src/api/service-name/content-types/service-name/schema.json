@@ -1,0 +1,18 @@
+{
+  "kind": "singleType",
+  "collectionName": "service_names",
+  "info": {
+    "singularName": "service-name",
+    "pluralName": "service-names",
+    "displayName": "Service Name"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "service_name": {
+      "type": "string"
+    }
+  }
+}
