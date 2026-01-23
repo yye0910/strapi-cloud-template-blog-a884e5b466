@@ -607,14 +607,11 @@ export interface ApiGuideManualLevel1GuideManualLevel1
     draftAndPublish: true;
   };
   attributes: {
-    attachment: Schema.Attribute.Media<
+    Attachment: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios',
       true
     >;
-    category: Schema.Attribute.Enumeration<
-      ['General', 'Login', 'Setting', 'Data', 'Tag']
-    >;
-    contents: Schema.Attribute.Blocks;
+    Contents: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -629,7 +626,10 @@ export interface ApiGuideManualLevel1GuideManualLevel1
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String;
+    Title: Schema.Attribute.String;
+    Universe_Components: Schema.Attribute.Enumeration<
+      ['General', 'Login', 'Setting', 'Data', 'Tag']
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -648,11 +648,11 @@ export interface ApiGuideManualLevel2GuideManualLevel2
     draftAndPublish: true;
   };
   attributes: {
-    attachment: Schema.Attribute.Media<
+    Attachment: Schema.Attribute.Media<
       'images' | 'files' | 'videos' | 'audios',
       true
     >;
-    contents: Schema.Attribute.Blocks;
+    Contents: Schema.Attribute.Blocks;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -667,8 +667,8 @@ export interface ApiGuideManualLevel2GuideManualLevel2
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String;
-    universe_components: Schema.Attribute.Enumeration<
+    Title: Schema.Attribute.String;
+    Universe_Components: Schema.Attribute.Enumeration<
       [
         'Admin',
         'Caravan',

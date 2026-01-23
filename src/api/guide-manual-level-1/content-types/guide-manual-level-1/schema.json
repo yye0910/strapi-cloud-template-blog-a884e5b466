@@ -17,10 +17,10 @@
       "target": "api::guide-manual-level-2.guide-manual-level-2",
       "mappedBy": "guide_manual_level_1"
     },
-    "title": {
+    "Title": {
       "type": "string"
     },
-    "category": {
+    "Universe_Components": {
       "type": "enumeration",
       "enum": [
         "General",
@@ -30,10 +30,10 @@
         "Tag"
       ]
     },
-    "contents": {
+    "Contents": {
       "type": "blocks"
     },
-    "attachment": {
+    "Attachment": {
       "type": "media",
       "multiple": true,
       "allowedTypes": [

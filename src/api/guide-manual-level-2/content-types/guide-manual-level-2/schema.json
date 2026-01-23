@@ -17,10 +17,10 @@
       "target": "api::guide-manual-level-1.guide-manual-level-1",
       "inversedBy": "guide_manual_level_2s"
     },
-    "title": {
+    "Title": {
       "type": "string"
     },
-    "universe_components": {
+    "Universe_Components": {
       "type": "enumeration",
       "enum": [
         "Admin",
@@ -34,10 +34,10 @@
         "FortyTwo"
       ]
     },
-    "contents": {
+    "Contents": {
       "type": "blocks"
     },
-    "attachment": {
+    "Attachment": {
       "type": "media",
       "multiple": true,
       "allowedTypes": [
